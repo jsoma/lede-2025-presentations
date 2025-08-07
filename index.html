@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lede 2025 Project Presentations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Caprasimo&display=swap" rel="stylesheet">
+    <style>
+      body {
+        background: linear-gradient(45deg, #f17c58, #e94584, #24aadb, #27dbb1, #ffdc18, #ff3706);
+        background-size: 1000% 400%;
+        animation: gradient 15s ease infinite;
+        height: 100vh;
+        font-family: "Helvetica Neue", sans-serif;
+        font-weight: 200;
+        text-shadow: rgba(0, 0, 0, 0.2) 0 0 20px;
+      }
+
+      #list {
+        font-size: 3em;
+      }
+
+      @keyframes gradient {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      #list {
+        list-style: none;
+        text-align: center;
+        padding: 0;
+        margin: 20em 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh; /* Set the list height to the full viewport height */
+      }
+
+      #list li {
+        color: white;
+        font-size: 1em;
+        transition: font-size 0.3s, text-shadow 1s, opacity 0.5s;
+        opacity: 0.2;
+        font-family: "Caprasimo", sans-serif;
+      }
+
+      #list li.active {
+        text-shadow: rgba(0, 0, 0, 0.52) 0 0 100px;
+        font-size: 2em;
+        opacity: 1;
+        white-space: nowrap;
+      }
+
+      /* Add a wrapper for vertical centering */
+      .vert-wrapper {
+        position: fixed;
+        left: 30px;
+        top: 80%;
+        transform: translateY(-50%) rotate(-90deg);
+        transform-origin: left center;
+        white-space: nowrap;
+      }
+
+      /* Apply styles to prevent horizontal overflow */
+      .vert-wrapper div {
+        font-size: 1.5em;
+        color: white;
+        max-width: 90vh; /* Adjust as needed */
+        text-shadow: rgba(0, 0, 0, 0.5) 0 0 10px;
+        overflow: hidden;
+      }
+
+      #link,
+      #link2 {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        width: 250px;
+        text-align: center;
+      }
+
+      #link div {
+        padding-top: 10px;
+      }
+
+      #link2 {
+        top: auto;
+        bottom: 20px;
+      }
+
+      a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+	    #link a { font-size: 1.75em; }
+
+      img {
+        max-width: 100%;
+      }
+
+      #people {
+        display: none;
+      }
+      
+    </style>
+  </head>
+  <body>
+    <script src="qrcode.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const elements = document
+          .getElementById("people")
+          .innerHTML.split("\n")
+          .map((name) => `<li>${name}</li>`)
+        
+        document.getElementById("list").innerHTML = elements.join("")
+
+        let currentIndex = Math.floor(elements.length / 2)
+        let list = document.getElementById("list")
+
+        function focusNextItem() {
+          let items = list.querySelectorAll("li")
+
+          items[currentIndex - 1].classList.remove("active")
+          items[currentIndex].classList.add("active")
+          list.appendChild(items[0].cloneNode(true))
+          list.removeChild(items[0])
+
+          const activeItemRect = items[currentIndex].getBoundingClientRect()
+          const offset = activeItemRect.top + activeItemRect.height / 2 - window.innerHeight / 2
+
+          window.scrollTo({ top: window.scrollY + offset, behavior: "smooth" })
+        }
+
+        // Start cycling through items
+        const intervalId = setInterval(focusNextItem, 4000) // Change the interval time as needed
+        focusNextItem()
+
+        // Add qr codes
+        new QRCode(document.getElementById("qrcode-link"), {
+          text: "https://docs.google.com/document/d/1PdFyw66dPReqTy0YcYdIQlO9Vpfs4FT6VEOOP2PKwo4/edit?tab=t.0#heading=h.4hqd3irzb9zm",
+          width: 450,
+          height: 450,
+          colorLight: "transparent",
+          correctLevel : QRCode.CorrectLevel.M
+        })
+      })
+    </script>
+    <div class="vert-wrapper">
+      <div>Lede 2025: Project Presentations</div>
+    </div>
+    <div id="link">
+      <a href="https://docs.google.com/document/d/1PdFyw66dPReqTy0YcYdIQlO9Vpfs4FT6VEOOP2PKwo4/edit?tab=t.0#heading=h.4hqd3irzb9zm">bit.ly/lede-2025 ↗</a>
+      <div id="qrcode-link"></div><br />
+    </div>
+    <div id="people">
+ Aika Rey
+ Akiha Komatsu
+ Amanda Pérez Pintado
+ Anna-Lena Schou
+ Annalisa Berti
+ Annika McGinnis
+ Anurag Prasad Papolu
+ Ari Levin
+ Ariane Vartanian
+ Beatriz Gálvez Garcés
+ Ben Mendelson
+ Betül Sarikaya
+ Camden Blatchly
+ Caora McKenna
+ Carol Moreno
+ Carrie Arnold
+ Cassidy Jensen
+ Christina Chen
+ Dan Johnson
+ David Avery
+ Dilay Yalcin
+ Estefanía
+ Eyrún Magnúsdóttir
+ Florine Schönmann
+ Giovana Frioli
+ Giovanna Serafim
+ Hanna Sellheim
+ Helena Wittlich
+ Iryna Humenyuk
+ Isabella Moura
+ James Wilde
+ Jasmin Nihalani
+ Jennifer Kent
+ Julia Affonso
+ Julia-Simone Rutgers
+ Jun Homma
+ Katy Savage
+ Katya Mamyan
+ Kensho Kuremoto
+ Klara Rehm
+ Lea Sahay
+ Meagan Hughes
+ Naman Shah
+ Natalie Holly Purviance
+ Nick Muffet
+ Nikki Rosenbloom
+ Olaf König
+ Olivia Konotey-Ahulu
+ Phillippe Watanabe
+ Roman Broszkowski
+ Ryan Brooks
+ Sabrina Slipchenko
+ Santiago Maestri
+ Sara Silvennoinen
+ Scarlett Lindero
+ Sophia Baumann
+ Suzannah Lyons
+ Tara Gnewikow
+ Teodora Curcic
+ Tufan Neupane
+ Ursula Schubiger
+ Vagia-Danai Panopoulou
+ Yasuka Nonomura
+ Yuta Uebayashi
+ Zoe Slemmons
+</div>
+    <ul id="list">
+    </ul>
+  </body>
+</html>
